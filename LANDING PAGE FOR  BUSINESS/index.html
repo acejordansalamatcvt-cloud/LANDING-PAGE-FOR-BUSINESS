@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bun Rush Burgers | Built Fresh, Played Fresh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 text-gray-800 font-sans">
+
+  <header class="bg-red-600 text-white sticky top-0 z-50 shadow-lg">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-red-600 text-xl">B</div>
+        <h1 class="text-2xl font-bold">Bun Rush Burgers</h1>
+      </div>
+      <nav class="hidden md:flex gap-6 font-semibold">
+        <a href="#about" class="hover:text-yellow-300 transition">About</a>
+        <a href="#services" class="hover:text-yellow-300 transition">Services</a>
+        <a href="#game" class="hover:text-yellow-300 transition">Play</a>
+        <a href="#faq" class="hover:text-yellow-300 transition">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="bg-gradient-to-r from-red-600 to-orange-500 text-white">
+    <div class="container mx-auto px-4 py-20 text-center">
+      <h2 class="text-4xl md:text-6xl font-extrabold mb-4">Built Fresh. Played Fresh.</h2>
+      <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+        We're the only burger joint where you can build your meal in-game before you order IRL. Every burger is made-to-order in under 5 minutes using locally sourced ingredients. No freezers, no compromises.
+      </p>
+      <a href="#game" class="bg-yellow-400 text-red-700 px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition inline-block">Play Bun Rush Now</a>
+    </div>
+  </section>
+
+  <section id="about" class="scroll-mt-20 container mx-auto px-4 py-16">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h3 class="text-3xl font-bold text-red-600 mb-4">Our Story</h3>
+        <p class="mb-6 text-lg">Bun Rush started in Bacoor in 2024 when two friends got tired of waiting 30 mins for cold, pre-made burgers. We turned speed + quality into a game — literally.</p>
+        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-400 mb-4">
+          <h4 class="font-bold text-xl mb-2">Mission</h4>
+          <p>To serve ridiculously fresh burgers faster than you can finish a level of our game, while supporting Cavite farmers and bakers.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-red-400">
+          <h4 class="font-bold text-xl mb-2">Vision</h4>
+          <p>To become the most loved fast-casual brand in Calabarzon by making food fun, local, and lightning-fast.</p>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop" alt="Fresh burger" class="rounded-2xl shadow-2xl">
+    </div>
+  </section>
+
+  <section id="services" class="scroll-mt-20 bg-white py-16">
+    <div class="container mx-auto px-4">
+      <h3 class="text-3xl font-bold text-center text-red-600 mb-12">What We Offer</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-amber-50 p-8 rounded-xl shadow-md hover:shadow-xl transition text-center">
+          <div class="text-5xl mb-4">🍔</div>
+          <h4 class="text-xl font-bold mb-2">Dine-In Experience</h4>
+          <p>Play Bun Rush at your table while we grill. Beat your high score = 10% off your meal.</p>
+        </div>
+        <div class="bg-amber-50 p-8 rounded-xl shadow-md hover:shadow-xl transition text-center">
+          <div class="text-5xl mb-4">🛵</div>
+          <h4 class="text-xl font-bold mb-2">15-Min Delivery</h4>
+          <p>Hot and fresh within Bacoor, Imus, and Las Piñas. GPS-tracked so it arrives as fresh as in-store.</p>
+        </div>
+        <div class="bg-amber-50 p-8 rounded-xl shadow-md hover:shadow-xl transition text-center">
+          <div class="text-5xl mb-4">🎉</div>
+          <h4 class="text-xl font-bold mb-2">Event Catering</h4>
+          <p>We bring the grill + game setup to your party. 50-200 pax packages available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="scroll-mt-20 bg-gray-900 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-2">Bun Rush: The Game</h3>
+      <p class="mb-4 text-gray-300">Use A/D or ← → to move. Catch ingredients!</p>
+      <div class="bg-black inline-block p-4 rounded-xl shadow-2xl">
+        <canvas id="c" width="400" height="500" style="background:#87CEEB; display:block; margin:0 auto;"></canvas>
+        <div class="flex justify-center gap-4 items-center mt-4 font-bold">
+          <p>Score: <span id="s">0</span></p>
+          <p>Lives: <span id="l">3</span></p>
+          <button id="b" class="bg-green-500 text-white px-4 py-2 rounded-lg">Start</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="scroll-mt-20 container mx-auto px-4 py-16">
+    <h3 class="text-3xl font-bold text-center text-red-600 mb-12">FAQs</h3>
+    <div class="max-w-3xl mx-auto space-y-4">
+      <details class="bg-white p-6 rounded-xl shadow-md cursor-pointer">
+        <summary class="font-bold text-lg">Do you have vegan or vegetarian options?</summary>
+        <p class="mt-3 text-gray-700">Yes! Our "Green Rush" uses mushroom patties and vegan cheese.</p>
+      </details>
+      <details class="bg-white p-6 rounded-xl shadow-md cursor-pointer">
+        <summary class="font-bold text-lg">What areas do you deliver to?</summary>
+        <p class="mt-3 text-gray-700">We deliver within 7km of Bacoor City Hall: covers most of Bacoor, Imus, and parts of Las Piñas.</p>
+      </details>
+      <details class="bg-white p-6 rounded-xl shadow-md cursor-pointer">
+        <summary class="font-bold text-lg">Why is there a game on your website?</summary>
+        <p class="mt-3 text-gray-700">Because waiting should be fun. Beat 500 points for a free drink.</p>
+      </details>
+      <details class="bg-white p-6 rounded-xl shadow-md cursor-pointer">
+        <summary class="font-bold text-lg">Are your ingredients really local?</summary>
+        <p class="mt-3 text-gray-700">100%. Buns from Molino Bakery, veggies from Tagaytay farms, beef from Batangas.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="bg-red-600 text-white py-8">
+    <div class="container mx-auto px-4 text-center">
+      <p class="font-bold text-xl mb-2">Bun Rush Burgers</p>
+      <p>Bacoor, Cavite | Open 10AM - 10PM Daily</p>
+      <p class="text-sm mt-4 text-yellow-200">© 2026 Bun Rush Burgers. Midterm Project for Web Dev.</p>
+    </div>
+  </footer>
+
+<script>
+// Super simple game - no way this breaks
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var scoreEl = document.getElementById('s');
+var livesEl = document.getElementById('l');
+var btn = document.getElementById('b');
+
+var x = 170, y = 470, w = 60, h = 20;
+var items = [];
+var score = 0, lives = 3, playing = false;
+var left = false, right = false;
+var foods = ['🍞','🥬','🍅','🧀','🥩'];
+
+function draw() {
+  // Clear + background
+  ctx.fillStyle = '#87CEEB';
+  ctx.fillRect(0, 0, 400, 500);
+
+  // Tray
+  ctx.fillStyle = '#8B4513';
+  ctx.fillRect(x, y, w, h);
+
+  // Items
+  ctx.font = '24px Arial';
+  for (var i = 0; i < items.length; i++) {
+    ctx.fillText(items[i].e, items[i].x, items[i].y);
+  }
+
+  // Text
+  if (!playing) {
+    ctx.fillStyle = 'black';
+    ctx.font = '20px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('Press Start to Play', 200, 250);
+    ctx.textAlign = 'start';
+  }
+}
+
+function update() {
+  if (!playing) return;
+
+  if (left && x > 0) x -= 7;
+  if (right && x < 400 - w) x += 7;
+
+  // Spawn
+  if (Math.random() < 0.03) {
+    items.push({
+      x: Math.random() * 370,
+      y: 0,
+      e: foods[Math.floor(Math.random() * foods.length)]
+    });
+  }
+
+  // Move items
+  for (var i = items.length - 1; i >= 0; i--) {
+    items[i].y += 3;
+
+    // Caught
+    if (items[i].y > y - 20 && items[i].y < y + h &&
+        items[i].x > x - 10 && items[i].x < x + w) {
+      score += 10;
+      scoreEl.textContent = score;
+      items.splice(i, 1);
+    }
+    // Missed
+    else if (items[i].y > 500) {
+      lives--;
+      livesEl.textContent = lives;
+      items.splice(i, 1);
+      if (lives <= 0) {
+        playing = false;
+        btn.textContent = 'Restart';
+        btn.style.display = 'inline-block';
+      }
+    }
+  }
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowLeft' || e.key === 'a') left = true;
+  if (e.key === 'ArrowRight' || e.key === 'd') right = true;
+});
+
+document.addEventListener('keyup', function(e) {
+  if (e.key === 'ArrowLeft' || e.key === 'a') left = false;
+  if (e.key === 'ArrowRight' || e.key === 'd') right = false;
+});
+
+btn.onclick = function() {
+  playing = true;
+  score = 0; lives = 3; items = []; x = 170;
+  scoreEl.textContent = '0';
+  livesEl.textContent = '3';
+  btn.style.display = 'none';
+};
+
+draw(); // Draw initial screen
+loop(); // Start loop
+</script>
+
+</body>
+</html>
